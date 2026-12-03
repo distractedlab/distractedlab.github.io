@@ -1,105 +1,105 @@
 ---
-permalink: /en/privacy
+permalink: /zh-CN/privacy
 ---
 
-# Privacy Policy · Mark & Ask
+# 隐私政策 · Mark & Ask
 
-Mark & Ask (by DistractedLab) · Effective date: 2026-12-02
+Mark & Ask (by DistractedLab) · 生效日期：2026-12-02
 
-## Overview
+## 概述
 
-This policy describes Mark & Ask. Mark & Ask is a local-first browser extension: it has no account system and no DistractedLab-run server. Your notes and settings stay in your browser. This page explains the exceptions, the data involved, and how to remove it.
+本政策说明 Mark & Ask。Mark & Ask 是本地优先的浏览器扩展：没有账号系统，也没有 DistractedLab 运营的服务器。笔记和设置保存在你的浏览器里。本页说明例外情况、涉及的数据，以及如何删除这些数据。
 
-## Limited Use
+## 有限使用
 
-Mark & Ask’s use and transfer of user data comply with the Chrome Web Store User Data Policy, including its [Limited Use](https://developer.chrome.com/docs/webstore/program-policies/limited-use) requirements.
+Mark & Ask 对用户数据的使用和传输遵守 Chrome 网上应用店用户数据政策，包括其中的[有限使用](https://developer.chrome.com/docs/webstore/program-policies/limited-use)要求。
 
-## What the extension stores
+## 扩展保存在本机的数据
 
-The extension stores this data on your device to provide marking, page remarks, reading status, the Notes Library, and export:
+扩展为了提供标记、整页备注、阅读状态、笔记列表和导出功能，会把以下数据保存在你的设备上：
 
-- Page records: URL, canonical URL, domain, title, reading status, and created and updated times.
-- Marks: selected text with its anchoring context and character positions, or an image address, description, and anchoring context. Marks also include their style, any annotation, and creation time.
-- Page remarks.
-- Settings: interface language, mark visibility and theme, ordering and filtering, AI endpoint, model and context budget, reasoning effort, chat roles, the export framework, saved Markdown templates, explain-selection consent and nearby-text preference, and the Vault folder permission.
+- 网页记录：地址、规范化地址、域名、标题、阅读状态、创建和更新时间。
+- 标记：选中的文字及定位所需的上下文与字符位置，或图片地址、描述和定位所需的上下文。还保存标记样式、批注和创建时间。
+- 整页备注。
+- 设置：界面语言、标记显示与主题、排序与筛选、AI 服务地址、模型与上下文预算、推理强度、对话角色、整理框架和已保存的 Markdown 方案、划词解释的同意状态与附近文字偏好，以及 Vault 目录授权。
 
-## Storage and local data
+## 保存位置与本机数据
 
-Where it is stored: IndexedDB holds page records, page remarks, and marks, plus a second local database for the AI endpoint, model, encrypted API key, and Vault folder handle; chrome.storage.local holds the settings listed above; chrome.storage.session holds the annotation focus, panel and toolbar display state, and the site whose access prompt you dismissed in a tab. Chrome clears this session data when the browser closes.
+存储位置：IndexedDB 保存网页记录、整页备注和标记，另有本地数据库保存 AI 服务地址、模型、加密后的 API Key 和 Vault 目录句柄；chrome.storage.local 保存上面列出的设置；chrome.storage.session 保存本次浏览器会话的批注焦点、侧栏和页边栏的显示与折叠状态，以及当前标签页已关闭授权提示的网站，关闭浏览器后清空。
 
-The extension uses this data only to provide these features. There is no cloud sync, and the extension contains no analytics, advertising, or telemetry code. Loading notes from another page reads and copies records locally; it sends no network request and creates no ongoing sync between the source and target pages.
+扩展只把这些数据用于上述功能。扩展不做云同步，也不包含统计、广告或遥测代码。载入其他网页的笔记只在本机读取并复制，不发送网络请求，也不会在来源与目标网页之间建立持续同步。
 
-Local records are not encrypted. Anyone who can access your browser profile or computer can read them. The API key is handled separately, as described below.
+本机记录没有额外加密，能访问你浏览器配置文件或电脑的人可以读取它们。API Key 的处理方式见下文。
 
-## What the extension reads
+## 扩展读取的内容
 
-- When you open the side panel, it reads the current tab’s URL and title to match saved records. It does not read your browsing history or other tabs.
-- To show saved marks, it reads the text and structure of the page you are viewing. This happens locally.
-- It reads a selection or page text when you mark text, ask about a selection, attach a page, or generate Markdown.
+- 打开侧栏时，扩展读取当前标签页的地址和标题，用来匹配已保存的记录。它不会读取浏览历史或其他标签页。
+- 为了显示已保存的标记，扩展会读取当前网页的文字和结构。这些读取只在本机进行。
+- 当你标记文字、划词提问、附页或生成 Markdown 时，扩展会读取选区或网页正文。
 
-## What leaves the browser
+## 离开浏览器的内容
 
-The extension itself sends data only to the AI service you configure. Apart from AI requests, data leaves the browser only when you open and submit the feedback form, which is a normal web page hosted by Tally. The websites you visit, your AI provider, and Tally have their own privacy policies.
+扩展自身只会把数据发送给你配置的 AI 服务。除此之外，只有当你主动打开并提交反馈表单时，数据才会离开浏览器；该表单是 Tally 托管的普通网页。你访问的网站、你的 AI 服务商和 Tally 各有自己的隐私政策。
 
-Chat, selection questions, chat with a page attached, and Markdown generation use the same saved AI service. Testing the connection or saving a new service or API key requests the model list without sending page content. Remote services require HTTPS. Loopback services may use HTTP. Requests reject redirects, carry no cookies, and send no referrer. Responses larger than 2 MB are not read.
+对话、划词提问、附页对话和生成 Markdown 使用同一个已保存的 AI 服务。测试连接或保存新的服务及 API Key 时，扩展会请求模型列表，验证请求不会包含网页内容。远程服务使用 HTTPS，本机回环服务可以使用 HTTP。请求拒绝重定向，不携带 Cookie，也不发送 Referer。响应超过 2 MB 时停止读取。
 
-Your AI provider, which may be a relay, receives the request content and ordinary network information such as your IP address, and handles it under its own terms and privacy policy. DistractedLab does not operate that service and does not receive these requests.
+你的 AI 服务商（可能是中转站）会收到请求内容和 IP 地址等常规网络信息，并按其自身条款和隐私政策处理。DistractedLab 不运营该服务，也收不到这些请求。
 
-The request contains the selected framework or task instruction and, depending on the action:
+请求包含所选框架或指令，以及按操作不同而定的以下内容：
 
-- Previously saved custom Markdown templates stay on this device. Framework-based exports do not read or send them.
-- Saving a custom AI role does not send its instructions; its instructions are sent only when you use the role to chat. Explain selection is a separate direct request and does not use the chat role instructions.
-- Chat: your question and up to six recent messages that fit the budget. Attaching a page includes its title and the relevant passages shown in the preview.
-- Selecting text alone does not send a request; sending starts only after you click Explain selection and, when required, agree.
-- Explain selection: the first click asks for explicit consent; without it the extension does not read the selection or send a request. After consent, the button sends the page title, the explanation instruction, and the selected text (up to 12,000 characters extracted). If "Include nearby text when explaining a selection" is on in AI service settings, it also sends up to 32 characters before and after the selection; otherwise no nearby text is sent. The chat draft and any attached page text stay in the composer.
-- Export original creates a local file without an AI request. Generating with a framework sends its instructions and the extracted page material. In Markdown export, available image captions and alt text are included only when Attach images is enabled; attaching a page to chat includes that readable image text automatically. Neither sends image URLs or pixels. Only selecting “Send page notes to AI” includes text marks, their annotations, image-mark labels and page remarks within the request budget, including currently unlocated notes; it does not send mark colors, underline shapes or locator offsets.
-- Before exporting, you can preview the page content, note material and instructions to be sent. The preview indicates omissions due to extraction and request limits.
+- 已有自定义 Markdown 方案保存在本机；使用整理框架时不会读取或发送这些方案。
+- 保存自定义 AI 角色不会发送角色指令；只有使用该角色发送对话时，角色指令才会随请求发送。划词解释是独立的直接请求，不使用对话角色指令。
+- 对话：你的问题和预算内最近最多 6 条历史消息。附页时还包括网页标题和预览中列出的相关正文片段。
+- 只选中文字不会发送请求；只有点击「划词解释」并在需要时同意后，数据才会发送。
+- 划词解释：首次点击时扩展会先请求明确同意，未同意不会读取选区或发送请求。同意后，点击按钮发送网页标题、解释指令、选中文字（最多提取 12,000 字符）；若在 AI 服务设置中打开「附带附近文字」，还会发送选区前后各最多 32 个字符，否则不发送前后文。聊天草稿和附加的网页正文留在输入区。
+- 「导出原文」在本机生成文件，无需 AI 请求。使用框架生成时会发送框架指令和提取的网页材料。Markdown 导出中，只有勾选附上图片时才附带可读取的图片说明和替代文字；附页聊天会在附加网页时自动包含这些可读取的图片文字。两者都不会发送图片 URL 或像素。只有勾选「发送本页笔记给 AI」，才会随请求发送预算内的文字标记、对应批注、图片标记标签和整页备注，包括当前未定位的笔记；不会发送标记颜色、下划线样式或定位偏移。
+- 导出前可预览将发送的正文、笔记材料和指令。预览标明提取和请求预算造成的省略。
 
-## What is not sent
+## 不会发送的内容
 
-Not sent: page URLs, image URLs or image pixels, mark colors, underline shapes, locator offsets, records from other pages, or the API key in the body. Image captions and alt text may be sent when Attach images is enabled for Markdown export or when a page is attached to chat; they are text, not visual input. The key travels only in the Authorization header. Chat history is kept in memory for the current side-panel session and is lost when the panel closes.
+不会发送：网页地址、图片 URL、图片像素、标记颜色、下划线形状、定位偏移、其他网页的记录，也不会把 API Key 放进正文。Markdown 导出勾选附上图片时，或附页聊天读取网页时，可能发送图片说明和替代文字；它们是文字，不是视觉输入。Key 只出现在 Authorization 请求头中。聊天记录只在内存中保留于当前侧栏会话，关闭侧栏后即丢失。
 
-## Feedback form
+## 反馈表单
 
-The feedback link in About opens the Tally form for your interface language in a new tab. The extension does not pre-fill or transmit your notes, page addresses, browsing history, or API key. Tally receives what you type and submit, plus ordinary network information such as your IP address, and handles it under [Tally’s privacy notice](https://tally.so/help/privacy-policy). Submissions are read to answer and improve the product. Please do not submit API keys, passwords, or other secrets.
+「关于」里的反馈入口会按界面语言，在新标签页打开 Tally 表单。扩展不会预填或传输你的笔记、网页地址、浏览历史或 API Key。Tally 会收到你填写并提交的内容，以及 IP 地址等常规网络信息，并按 [Tally 的隐私政策](https://tally.so/help/privacy-policy)处理。提交内容会被阅读，用于回复问题和改进产品。请不要提交 API Key、密码或其他机密信息。
 
-## The API key
+## API Key
 
-- The key is encrypted with AES-256-GCM in the extension’s local database. The decryption key is stored in the same database, so this keeps the plaintext out of backups, exports, and casual storage reads, but it does not protect against someone who can access your browser profile or operating-system account.
-- The key is sent only to your AI provider, over HTTPS, in the Authorization header.
-- The key is excluded from backups.
-- The key cannot be recovered after uninstalling the extension or losing its local data. Removing it from this device does not revoke it; revoke it at the provider if a device is lost or exposed.
+- Key 以 AES-256-GCM 加密后保存在扩展的本地数据库。解密用的密钥与密文存放在同一数据库里，因此明文不会出现在备份、导出或普通存储读取中；但这不能抵御能访问你浏览器配置文件或系统账户的人。
+- Key 只通过 HTTPS 发送给你配置的 AI 服务商，放在 Authorization 请求头中。
+- Key 不进入备份。
+- 卸载扩展或丢失本地数据后，Key 无法找回。从本机移除 Key 不会撤销它；设备遗失或怀疑泄露时，请到服务商后台撤销。
 
-## How long data is kept and how to remove it
+## 保存时间与删除方式
 
-Because the records are only in your browser, DistractedLab does not have access to them and cannot read, export, or delete them for you. Feedback submissions are held by Tally; use the [feedback form](https://tally.so/r/X54k7L) for questions about them.
+由于记录只保存在浏览器里，DistractedLab 无法访问这些记录，也无法替你读取、导出或删除。反馈提交由 Tally 保存；相关问题请使用[反馈表单](https://tally.so/r/aO2PQE)提出。
 
-- Local records remain until you delete them, clear browser data, or uninstall the extension.
-- You can view your records in the Notes Library and export them as JSON from Backup and restore.
-- Delete a page and its marks and remarks in the Notes Library, or remove the key in AI settings.
-- Uninstalling the extension removes its local records, settings, and key. Revoking its site access stops marking and highlight restoration.
-- Chat history is in memory and disappears when the side panel closes.
-- Backups, Markdown files, and files in your Vault folder are outside the extension and remain until you delete them.
+- 本机记录会保留到你删除它们、清除浏览器数据或卸载扩展为止。
+- 你可以在笔记列表查看记录，并在「备份与恢复」中导出 JSON。
+- 在笔记列表里删除网页及其标记、备注，或在 AI 服务设置里移除 Key。
+- 卸载扩展会删除本地记录、设置和 Key；撤销站点访问权限会停止标记与高亮恢复。
+- 聊天记录只在内存中，关闭侧栏后消失。
+- 备份、Markdown 文件和 Vault 目录里的文件在扩展之外，会一直保留到你自行删除。
 
-## Permissions
+## 权限用途
 
-- activeTab, scripting: add and restore text marks, image marks and image-mark labels on the page you are viewing.
-- Page content script: runs on matching pages according to Chrome’s site-access settings; Allow this site and Allow all sites in the sidebar request additional site access. It reads the title, address, page structure, selection and mark positions for marking, restoring and export.
-- Current-site/all-sites access: Allow this site in the sidebar requests only the current site’s scheme and hostname; Allow all sites requests https://*/* and http://*/*. Both are requested only after a click and can be revoked in Chrome extension settings.
-- tabs: read the current tab’s title and URL to match records.
-- storage: store local records and settings.
-- file:///*: read local HTML to mark it or export Markdown (AI templates send extracted content to the configured service) after you enable Allow access to file URLs in Chrome’s extension details; the file address is stored in your local records.
-- sidePanel, contextMenus: show the side panel and right-click actions for image marks, image-mark labels and annotations.
-- Optional permissions: access to the AI endpoint you enter and downloading exported files; both are requested only when used.
+- activeTab、scripting：在你当前查看的网页上添加和恢复文字标记、图片标记及图片标记标签。
+- 网页内容脚本：按照 Chrome 的站点访问设置在匹配网页上运行；侧栏的「允许此站点」和「允许所有站点」用于申请额外的站点访问权限。它读取标题、地址、正文结构、选区和标记位置，用于标记、恢复和导出。
+- 当前站点/所有站点访问：侧栏的「允许此站点」只申请当前站点的协议和主机名；「允许所有站点」申请 https://*/* 和 http://*/*。两者都只在点击时申请，并可在 Chrome 扩展设置中撤销。
+- tabs：读取当前标签页的标题和地址，用于匹配记录。
+- storage：保存本地记录与设置。
+- file:///*：仅在你于 Chrome 扩展详情中开启「允许访问文件网址」后，读取本地 HTML 以添加标记或导出 Markdown；使用 AI 方案时将提取的正文发送给已配置的服务；文件地址会保存在本机记录中。
+- sidePanel、contextMenus：显示侧栏和右键菜单，包括图片标记、图片标记标签和批注操作。
+- 可选权限：访问你填写的 AI 服务域名，以及下载导出文件；两者都在使用时才申请。
 
-## Changes
+## 政策变更
 
-If this page changes, the effective date at the top is updated.
+如果本页内容变化，顶部的生效日期会更新。
 
-## Contact
+## 联系
 
-For privacy questions, use the [feedback form](https://tally.so/r/X54k7L).
+隐私问题请使用[反馈表单](https://tally.so/r/aO2PQE)。
 
 ---
 
-© 2026 DistractedLab. All rights reserved.
+© 2026 DistractedLab。保留所有权利。
