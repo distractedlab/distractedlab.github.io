@@ -1,5 +1,5 @@
 ---
-permalink: /zh-CN/privacy
+permalink: /mark-and-ask/zh-CN/privacy
 ---
 
 # 隐私政策 · Mark & Ask
