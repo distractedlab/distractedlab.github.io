@@ -1,16 +1,18 @@
 ---
-redirect_from:
-  - /en/privacy.html
-  - /mark-and-ask/en/privacy.html
+permalink: /en/privacy
 ---
 
 # Privacy Policy · Mark & Ask
 
-Mark & Ask (by DistractedLab) · Effective date: 2026-12-01
+Mark & Ask (by DistractedLab) · Effective date: 2026-12-02
 
 ## Overview
 
 This policy describes Mark & Ask. Mark & Ask is a local-first browser extension: it has no account system and no DistractedLab-run server. Your notes and settings stay in your browser. This page explains the exceptions, the data involved, and how to remove it.
+
+## Limited Use
+
+Mark & Ask’s use and transfer of user data comply with the Chrome Web Store User Data Policy, including its [Limited Use](https://developer.chrome.com/docs/webstore/program-policies/limited-use) requirements.
 
 ## What the extension stores
 
@@ -23,7 +25,7 @@ The extension stores this data on your device to provide marking, page remarks, 
 
 ## Storage and local data
 
-Where it is stored: IndexedDB holds page records, page remarks, and marks, plus a second local database for the AI endpoint, model, encrypted API key, and Vault folder handle; chrome.storage.local holds the settings listed above; chrome.storage.session holds only the current annotation focus, which is cleared when the browser closes.
+Where it is stored: IndexedDB holds page records, page remarks, and marks, plus a second local database for the AI endpoint, model, encrypted API key, and Vault folder handle; chrome.storage.local holds the settings listed above; chrome.storage.session holds the annotation focus, panel and toolbar display state, and the site whose access prompt you dismissed in a tab. Chrome clears this session data when the browser closes.
 
 The extension uses this data only to provide these features. There is no cloud sync, and the extension contains no analytics, advertising, or telemetry code. Loading notes from another page reads and copies records locally; it sends no network request and creates no ongoing sync between the source and target pages.
 
