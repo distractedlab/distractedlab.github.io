@@ -1,5 +1,5 @@
 ---
-permalink: /en/privacy
+permalink: /mark-and-ask/en/privacy
 ---
 
 # Privacy Policy · Mark & Ask
